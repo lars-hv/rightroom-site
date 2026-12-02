@@ -1,0 +1,161 @@
+:root {
+  color-scheme: dark;
+  --color-ground: #141319;
+  --color-panel: #201D27;
+  --color-tint: #302343;
+  --line: #37313F;
+  --color-ink: #F4F0F8;
+  --muted: #AAA3B5;
+  --color-accent: #B596FF;
+  --primary: #7546E8;
+  --accent-end: #C34FAD;
+  --color-brand: var(--color-ground);
+  --color-paper: var(--color-panel);
+  --color-on-brand: var(--color-ink);
+  --color-on-accent: var(--color-ground);
+  --color-on-dark: var(--color-ink);
+  --color-device-trim: var(--line);
+  --color-device-case: var(--color-panel);
+  --color-device-screen: var(--color-ground);
+  --font-body: "Inter Variable", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-body);
+  --font-device: var(--font-body);
+  --font-mono: var(--font-body);
+  --radius-corner: 24px;
+  --radius-action: 14px;
+  --type-display: clamp(2.75rem, 1.85rem + 4.2vw, 5.6rem);
+  --logo: url("../assets/rightroom-mark.svg");
+}
+
+body { font-weight: 400; }
+h1, h2, h3, .h3, .kit-layout .brand {
+  font-weight: 600;
+  letter-spacing: -.045em;
+}
+.wrap { max-width: 80rem; }
+.kit-layout .brand { display: inline-flex; align-items: center; }
+.mast { border-bottom: 1px solid var(--line); }
+.kit-band { border-bottom: 1px solid var(--line); }
+.kit-band[data-section="hero"] {
+  background: radial-gradient(ellipse at 83% 48%, var(--color-tint), var(--color-ground) 58%);
+}
+.kit-hero > * { min-width: 0; }
+.kit-hero h1 { max-width: 13ch; text-wrap: balance; }
+.subline, .lead-text, .step-list p, .faq-grid dd, .small, figcaption { color: var(--muted); }
+.kit-hero .cluster { margin-top: var(--space-5); }
+.store-link, .browse-link { display: inline-flex; align-items: center; min-height: 48px; }
+.store-link {
+  font-size: 1rem;
+  width: max(9rem, 9em);
+  max-width: 100%;
+  border-radius: 8px;
+}
+.store-link img { width: 100%; height: auto; aspect-ratio: 3 / 1; }
+.browse-link { color: var(--color-accent); font-weight: 600; }
+.listing { width: min(100%, 22rem); justify-self: center; container: listing / inline-size; }
+figcaption { margin-top: var(--space-3); text-align: center; font-size: var(--type-small); }
+.phone { width: 100%; }
+.phone .screen {
+  min-height: 0;
+  background: radial-gradient(ellipse at top right, var(--color-tint), var(--color-ground) 68%);
+}
+.phone .status-bar { justify-content: end; }
+.pick { padding: var(--space-4) var(--space-3) var(--space-5); }
+.goal, .tag, .score { font-size: var(--type-small); font-weight: 600; line-height: 1.4; }
+.goal, .tags { display: flex; align-items: center; gap: var(--space-2); }
+.goal {
+  width: fit-content;
+  max-width: 100%;
+  padding: .48rem .8rem;
+  margin-bottom: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: var(--color-tint);
+}
+.goal svg { flex: none; width: 1rem; height: 1rem; color: var(--color-accent); }
+.goal .goal-chevron { width: .75rem; color: var(--muted); }
+.product-card, .table-frame { background: var(--color-panel); border-color: var(--line); }
+.product-card { padding: var(--space-4); }
+.tag, .score { display: inline-block; padding: .22em .65em; border-radius: 100px; }
+.tag { border: 1px solid var(--line); color: var(--muted); }
+.top-pick { border-color: var(--primary); color: var(--color-ink); background: var(--primary); }
+.score { color: var(--color-accent); background: var(--color-tint); font-variant-numeric: tabular-nums; }
+.tags .tag { text-align: center; }
+.tags .score { flex: none; margin-inline-start: auto; }
+.event-meta { font-size: var(--type-small); }
+.product-card p:not(.event-meta) { color: var(--muted); }
+.event-actions { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-1); }
+.event-details {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-action);
+  color: var(--color-accent);
+}
+.event-details svg { width: 1.25rem; }
+.apply {
+  flex: 1;
+  padding-inline: var(--space-3);
+  border: 0;
+  background: var(--primary) linear-gradient(105deg, var(--primary) 50%, var(--accent-end));
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.home-bar { background: var(--muted); }
+.step-list li, .results tbody :is(th, td), .results tbody tr { border-color: var(--line); }
+.step-list.numbered li { grid-template-columns: 3rem minmax(0, 1fr); font-size: var(--type-h3); }
+.step-list.numbered li::before { font-size: inherit; font-weight: 600; color: var(--color-accent); }
+.step-list.numbered li p { font-size: var(--type-body); }
+.kit-band[data-section="proof"] { background: var(--color-ground); }
+.table-frame { padding: var(--space-2) var(--space-4); }
+.results th { font-weight: 600; }
+.results tbody tr:first-child > * { border-top: 0; }
+.results td { color: var(--muted); }
+.results td:last-child { text-align: right; }
+.reader-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.kit-band[data-section="faq"] { background: var(--color-panel); }
+.faq-grid { align-items: start; }
+.faq-grid dl { padding: 0; background: transparent; }
+.faq-grid dt { font-size: var(--type-h3); font-weight: 600; letter-spacing: -.03em; }
+.faq-grid dd { margin-top: var(--space-2); }
+.kit-band.closing-action { background: var(--color-tint); }
+.kit-layout .foot { justify-content: flex-start; gap: var(--space-1); color: var(--muted); font-size: var(--type-small); }
+.kit-layout .foot a { font-size: inherit; font-weight: 600; }
+
+@media (min-width: 47.5rem) {
+  .closing-action .store-link { flex: none; margin: 0; }
+}
+@media (max-width: 46.99rem) {
+  /* At large type the listing can borrow the hero gutters. */
+  .listing { width: min(100vw, max(100%, 10em), 22rem); }
+  /* Carry the kit's handset rim onto the compact event preview. */
+  .phone { padding: 5px; border: 2px solid var(--color-device-trim); border-radius: 44px; background: var(--color-device-case); }
+  .screen { border-radius: 37px; }
+  .pick { padding-top: var(--space-5); }
+}
+@container listing (max-width: 18em) {
+  .product-card { padding-inline: var(--space-3); }
+  .tags { gap: .2rem; }
+  .tags > * { padding-inline: .2rem; }
+}
+/* When text fills the handset, give the label the space around the chips. */
+@container listing (max-width: 12em) {
+  .pick { padding-inline: 4px; }
+  .goal { gap: 2px; padding-inline: 3px; letter-spacing: -.025em; }
+  .goal svg { width: 14px; }
+  .goal .goal-chevron { width: 10px; }
+}
+@media (max-width: 37rem) {
+  .table-frame { padding: 0; border: 0; background: transparent; }
+  .results tbody tr {
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-corner);
+    background: var(--color-panel);
+  }
+  .results tbody tr + tr { margin-top: var(--space-2); }
+  .results tbody td { display: inline-block; margin-inline-end: var(--space-2); }
+}
