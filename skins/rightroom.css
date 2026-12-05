@@ -55,48 +55,42 @@ h1, h2, h3, .h3, .kit-layout .brand {
 }
 .store-link img { width: 100%; height: auto; aspect-ratio: 3 / 1; }
 .browse-link { color: var(--color-accent); font-weight: 600; }
-.listing { width: min(100%, 18rem); }
+.listing {
+  --bezel: 7px;
+  width: min(100%, 78vw, 288px);
+}
 figcaption { margin-top: var(--space-3); text-align: center; font-size: var(--type-small); }
+.listing .phone {
+  max-width: none;
+  aspect-ratio: auto;
+  padding: var(--bezel);
+}
 .phone .screen {
-  min-height: 0;
-  background: radial-gradient(ellipse at top right, var(--color-tint), var(--color-ground) 68%);
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: 100%;
 }
-.phone .status-bar { justify-content: end; }
-.pick { align-content: safe center; padding: var(--space-4) var(--space-3); }
-.event-heading { display: flex; align-items: start; justify-content: space-between; gap: var(--space-2); }
-.event-heading h2 { line-height: 1.13; }
-.event-heading img { width: 24%; height: auto; border-radius: 9px; }
-.goal, .tag, .score { font-size: var(--type-small); font-weight: 600; line-height: 1.4; }
-.goal, .tags { display: flex; align-items: center; gap: var(--space-2); }
-.goal {
-  width: fit-content;
-  max-width: 100%;
-  padding: .48rem .8rem;
-  margin-bottom: var(--space-3);
-  border: 1px solid var(--line);
+.phone .screen > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Keep the centered island clear of the wordmark in the app frame. */
+.phone .island { width: 14%; }
+.proof-list { background: var(--color-panel); }
+.score {
+  display: inline-block;
+  padding: .22em .65em;
   border-radius: 100px;
-  background: var(--color-tint);
-}
-.goal svg { flex: none; width: 1rem; height: 1rem; color: var(--color-accent); }
-.goal .goal-chevron { width: .75rem; color: var(--muted); }
-.product-card, .proof-list { background: var(--color-panel); border-color: var(--line); }
-.product-card { padding: var(--space-4); }
-.tag, .score { display: inline-block; padding: .22em .65em; border-radius: 100px; }
-.tag { border: 1px solid var(--line); color: var(--muted); }
-.top-pick { border-color: var(--primary); color: var(--color-ink); background: var(--primary); }
-.score { color: var(--color-accent); background: var(--color-tint); font-variant-numeric: tabular-nums; }
-.tags .tag { text-align: center; }
-.tags .score { flex: none; margin-inline-start: auto; }
-.event-meta { font-size: var(--type-small); }
-.product-card p:not(.event-meta) { color: var(--muted); }
-.apply {
-  padding-inline: var(--space-3);
-  border: 0;
-  background: var(--primary);
-  color: var(--color-ink);
+  font-size: var(--type-small);
   font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-accent);
+  background: var(--color-tint);
+  font-variant-numeric: tabular-nums;
 }
-.home-bar { background: var(--muted); }
 .step-list li { border-color: var(--line); }
 .step-list.numbered li { grid-template-columns: 3rem minmax(0, 1fr); font-size: var(--type-h3); }
 .step-list.numbered li::before { font-size: inherit; font-weight: 600; color: var(--color-accent); }
@@ -135,6 +129,10 @@ figcaption { margin-top: var(--space-3); text-align: center; font-size: var(--ty
 .kit-layout .foot a { font-size: inherit; font-weight: 600; }
 
 @media (min-width: 47.5rem) {
+  .listing {
+    --screen-height: min(66svh, 590px);
+    width: min(100%, calc(var(--screen-height) * 393 / 852 + 2 * var(--bezel)));
+  }
   .closing-action .store-link { flex: none; margin: 0; }
 }
 @media (max-width: 47.49rem) {
